@@ -33,3 +33,39 @@ Si ton manager te demande demain de lui expliquer la méthodologie actuelle, tu 
 La conformité permanente vise à suivre la couverture du SCR entre deux calculs complets. Pour limiter les temps de calcul, Prédica utilise des proxys polynomiaux calibrés par LSMC. Ces proxys prennent en entrée cinq facteurs de risque représentant l’évolution de la situation économique. Ils permettent d’approcher les NAV centrales et choquées, puis d’estimer le SCR et le ratio de solvabilité. Leur utilisation repose sur une zone de validité et nécessite un recalibrage périodique.
 
 Nous sommes toujours dans la première phase d’analyse documentaire.
+
+8. Ce que tu dois mettre dans ton Word
+
+Voici la suite de ta synthèse, prête à intégrer après les trois premières parties précédemment rédigées.
+
+4. Prise en compte des volatilités implicites
+
+Les volatilités implicites actions et taux sont maintenues à leur niveau initial dans le cadre du calibrage des proxys polynomiaux. Leur évolution fait toutefois l’objet d’un traitement complémentaire reposant sur une approximation au premier ordre de la VIF, à partir de ses sensibilités aux variations de volatilité.
+
+Cette approche permet de tenir compte partiellement de l’évolution des volatilités tout en limitant la dimension du problème de calibration.
+
+5. Estimation de la NAV et du SCR
+
+La méthodologie décrite repose sur le calibrage de sept proxys polynomiaux permettant d’estimer la NAV centrale ainsi que six NAV choquées correspondant aux risques de rachat, de taux, de spread, d’illiquidité et aux deux catégories de risque actions, Global et Other.
+
+Chaque proxy est une fonction polynomiale des cinq facteurs de risque, dont le degré total est inférieur ou égal à trois.
+
+Les coefficients sont estimés à partir des simulations réalisées dans le cadre du dispositif LSMC.
+
+Les NAV estimées permettent ensuite de déterminer des approximations des exigences de capital associées aux risques modélisés, puis de reconstituer le SCR global selon les règles d’agrégation retenues.
+
+Certains SCR marginaux considérés comme peu significatifs ou peu volatils à court et moyen terme sont maintenus à leur niveau de calibration. Le dampener actions est également figé.
+
+6. Détermination de la zone de validité des proxys
+
+Afin de garantir une précision satisfaisante sur les situations économiques les plus vraisemblables, le calibrage est réalisé sur un domaine défini à partir des variations historiques des facteurs de risque.
+
+La méthodologie retient un niveau de 90 % pour chaque facteur, correspondant aux quantiles empiriques à 5 % et 95 % des variations historiques.
+
+Les données utilisées sont notamment constituées d’historiques trimestriels de taux swap, d’indices actions et d’indices de spreads représentatifs du portefeuille.
+
+La fréquence de recalibrage envisagée est trimestrielle ou semestrielle. Une évolution économique extrême située hors du domaine de validité peut nécessiter un recalibrage anticipé des proxys.
+
+7. Détermination de la frontière de conformité permanente
+
+L’utilisation des proxys calibrés permet d’estimer le ratio de solvabilité pour différentes configurations économiques. L’objectif est de déterminer une zone au sein de laquelle le ratio estimé demeure supérieur à 100 %, afin d’identifier les limites de risque compatibles avec la couverture du SCR.
