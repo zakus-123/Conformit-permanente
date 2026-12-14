@@ -69,3 +69,40 @@ La fréquence de recalibrage envisagée est trimestrielle ou semestrielle. Une �
 7. Détermination de la frontière de conformité permanente
 
 L’utilisation des proxys calibrés permet d’estimer le ratio de solvabilité pour différentes configurations économiques. L’objectif est de déterminer une zone au sein de laquelle le ratio estimé demeure supérieur à 100 %, afin d’identifier les limites de risque compatibles avec la couverture du SCR.
+
+7. Ce que tu dois mettre dans ton Word
+
+Voici la suite de ta synthèse professionnelle.
+
+8. Détermination des bornes de réalisation des facteurs de risque
+
+La zone de validité des proxys est déterminée à partir des variations historiques trimestrielles des cinq facteurs de risque retenus.
+
+Les bornes relatives aux actions, aux taux et aux spreads souverains et corporate sont obtenues à partir des quantiles empiriques à 5 % et 95 %.
+
+Concernant la prime d’illiquidité, la forte volatilité de ses variations historiques a conduit à retenir une approche paramétrique gaussienne. Les bornes sont déterminées à partir de l’écart-type historique des variations et des quantiles de la loi normale centrée réduite.
+
+Un outil Excel centralise les données historiques et les bornes associées à chacun des cinq facteurs de risque.
+
+9. Génération des scénarios de transition
+
+La génération des scénarios de transition repose sur l’utilisation d’une suite de Sobol à cinq dimensions.
+
+Cette méthode de quasi-Monte Carlo permet d’assurer une couverture régulière du domaine de calibration défini par les bornes des facteurs de risque.
+
+Dans le cadre de l’étude documentée, 100 000 scénarios de transition sont générés. Chaque scénario correspond à une combinaison des cinq facteurs de risque et permet de déterminer un nouvel état initial de l’économie.
+
+Les transformations appliquées concernent :
+
+* La modification multiplicative de l’indice actions par exponentiation du facteur actions.
+* La translation parallèle des courbes de taux zéro-coupon réelles et nominales.
+* L’ajustement additif des spreads souverains et corporate.
+* L’ajustement additif de la prime d’illiquidité.
+
+La génération des tables de transition repose sur un outil Excel intégrant des macros VBA et faisant intervenir Scilab.
+
+10. Construction des scénarios économiques risque-neutre
+
+Le dispositif décrit dans le guide s’appuie également sur une table de 120 000 scénarios économiques risque-neutre, générée par Milliman à partir des conditions de marché du 29 juin 2012.
+
+Ces scénarios constituent un support de projection économique destiné aux calculs de valorisation. Leur articulation avec les scénarios de transition repose sur une étape d’ajustement et de génération de tables hybrides.
