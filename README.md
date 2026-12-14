@@ -106,3 +106,21 @@ La génération des tables de transition repose sur un outil Excel intégrant de
 Le dispositif décrit dans le guide s’appuie également sur une table de 120 000 scénarios économiques risque-neutre, générée par Milliman à partir des conditions de marché du 29 juin 2012.
 
 Ces scénarios constituent un support de projection économique destiné aux calculs de valorisation. Leur articulation avec les scénarios de transition repose sur une étape d’ajustement et de génération de tables hybrides.
+
+17. Synthèse à intégrer dans ton document de travail
+
+Construction et utilisation des tables hybrides
+
+Source — Guide technique de la conformité permanente, section 2.3.5, pages 21 à 27.
+
+La méthodologie de conformité permanente repose sur l’ajustement de scénarios économiques risque-neutre à partir de scénarios de transition représentant différentes évolutions des conditions de marché.
+
+Ces ajustements, dits Simulations dans les Simulations (SdS), permettent d’adapter les conditions initiales et les trajectoires économiques projetées tout en préservant les propriétés de martingalité de la table risque-neutre initiale.
+
+Trois types de tables hybrides sont construits dans le dispositif étudié.
+
+* Une table centrale intégrant les nouvelles conditions économiques.
+* Une table choquée en illiquidité, caractérisée par l’annulation de la prime d’illiquidité.
+* Une table choquée en taux, intégrant des chocs par maturité sur les courbes de taux nominales et réelles.
+
+Ces tables alimentent les runs Prophet nécessaires à la production des données de calibrage des proxys polynomiaux de NAV centrale et choquées. Certains chocs, notamment les chocs de spread et de rachat, sont directement intégrés au paramétrage des runs Prophet utilisant la table centrale.
