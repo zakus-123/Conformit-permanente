@@ -124,3 +124,15 @@ Trois types de tables hybrides sont construits dans le dispositif étudié.
 * Une table choquée en taux, intégrant des chocs par maturité sur les courbes de taux nominales et réelles.
 
 Ces tables alimentent les runs Prophet nécessaires à la production des données de calibrage des proxys polynomiaux de NAV centrale et choquées. Certains chocs, notamment les chocs de spread et de rachat, sont directement intégrés au paramétrage des runs Prophet utilisant la table centrale.
+Identification des développements spécifiques à la conformité permanente
+
+Dans le cadre de la revue de l’existant, une recherche globale du flag CONF_PERMANENTE a été réalisée dans la bibliothèque Asset Liability Strategy du modèle Prophet.
+
+Cette recherche a permis d’identifier 113 occurrences réparties entre plusieurs variables du modèle. Une première classification fonctionnelle fait apparaître trois principaux domaines d’intervention :
+
+* Le pilotage des développements spécifiques à travers la variable I_CUSTOMCODE ;
+* La gestion et la lecture des scénarios économiques à travers les variables de préfixe E_ ;
+* La construction et la valorisation des actifs à travers les variables de préfixe A_.
+
+Cette cartographie constitue le point de départ de l’analyse détaillée des traitements spécifiques à la conformité permanente. L’objectif est d’identifier leurs conditions d’activation, leurs fondements économiques, leurs formulations mathématiques ainsi que leurs impacts sur les résultats du modèle ALM.
+
