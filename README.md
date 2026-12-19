@@ -136,3 +136,18 @@ Cette recherche a permis d’identifier 113 occurrences réparties entre plusieu
 
 Cette cartographie constitue le point de départ de l’analyse détaillée des traitements spécifiques à la conformité permanente. L’objectif est d’identifier leurs conditions d’activation, leurs fondements économiques, leurs formulations mathématiques ainsi que leurs impacts sur les résultats du modèle ALM.
 
+Revue de la variable I_CUSTOMCODE
+
+La variable I_CUSTOMCODE constitue le mécanisme de centralisation et de contrôle des développements spécifiques du modèle ALS.
+
+Le flag CONF_PERMANENTE est déclaré en tant que variable publique numérique et alimenté à partir de la table CUSTOM_CODE_FLAGS au moyen de la fonction READ_GENERIC_TABLE.
+
+Les commentaires associés précisent que la conformité permanente repose sur la réalisation de nombreuses simulations dont les conditions économiques initiales correspondent à des situations ayant préalablement subi une transition. Les cinq facteurs économiques identifiés sont la courbe des taux swap, la prime de liquidité, les spreads souverains et corporate ainsi que l’indice actions.
+
+L’analyse du code met en évidence des contrôles d’exclusivité entre les traitements de conformité permanente, les traitements ORSA et le mécanisme d’écrêtement risque-neutre.
+
+L’activation du flag CONF_PERMANENTE impose la désactivation des flags ORSA et ECRET_RN. Elle entraîne également, de manière indirecte, la désactivation effective de ECRET_RN_SHOCK et nécessite la désactivation de ECRET_RN_SWAP pour éviter une erreur.
+
+Ces résultats sont cohérents avec le paramétrage récapitulatif présenté aux pages 48 et 49 du mode opératoire historique.
+
+Les extraits étudiés de I_CUSTOMCODE assurent le pilotage des traitements spécifiques. Les mécanismes de valorisation financière associés devront être analysés dans les variables économiques et les variables relatives aux actifs.
