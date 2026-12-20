@@ -173,3 +173,16 @@ Une référence générale associée au numéro de run −1 est présente pour l
 Cette configuration utilise notamment des références distinctes pour la table des Custom Code Flags, les scénarios économiques stochastiques, les courbes de spreads et les matrices de transition du modèle de crédit.
 
 Ces observations mettent en évidence la nécessité de contrôler les fichiers effectivement utilisés par chaque run avant de procéder aux analyses de sensibilité. Cette vérification permettra de distinguer les effets liés à l’activation des traitements de conformité permanente des effets provenant des autres hypothèses économiques et financières.
+
+Analyse du paramétrage de la conformité permanente
+
+L’analyse de la table CUSTOM_CODE_FLAGS_Q3_2026.fac du workspace de développement a permis d’identifier une configuration dans laquelle le flag CONF_PERMANENTE est positionné à 1.
+
+Les paramètres ORSA, ECRET_RN, ECRET_RN_SHOCK, ECRET_RN_SWAP et RATE_ADJ_ORSA sont positionnés à 0. Cette configuration respecte les principales contraintes de compatibilité identifiées dans la variable I_CUSTOMCODE.
+
+Le modèle de crédit est également activé à travers le paramètre CREDIT_RISK, ce qui se traduit par la présence de références aux tables de transition de crédit et aux courbes de spreads dans FILE_NAMES.
+
+Un premier point d’attention a été identifié concernant le paramètre DERIV_CMS, positionné à 1. La combinaison des valeurs observées satisfait la condition de déclenchement d’un avertissement dans I_CUSTOMCODE. Une analyse complémentaire des traitements de valorisation des dérivés sera nécessaire afin de déterminer les conséquences économiques éventuelles de cette configuration.
+
+Le paramétrage de la valeur nette comptable, piloté par ECRET_VNC, devra également faire l’objet d’une analyse spécifique.
+
