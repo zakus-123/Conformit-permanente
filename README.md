@@ -163,3 +163,13 @@ Dans le cadre de la conformité permanente, la table CUSTOM_CODE_FLAGS correspon
 Cette organisation permet de dissocier le paramétrage des runs des formules de calcul du modèle ALM. Elle est cohérente avec le mode opératoire historique, qui prévoit l’utilisation de différentes tables de paramètres selon la nature des simulations réalisées.
 
 La vérification du mécanisme de sélection du fichier et des références effectivement utilisées constitue une étape préalable à la réalisation des tests d’impact.
+
+Analyse du paramétrage des tables d’entrée
+
+L’analyse de la table FILE_NAMES.fac du workspace Pilier1_Dev a permis d’identifier plusieurs configurations de fichiers d’entrée pour le produit EURO.
+
+Une référence générale associée au numéro de run −1 est présente pour les différentes tables du modèle. Le run 18 dispose également d’un paramétrage spécifique correspondant à la configuration CEV.
+
+Cette configuration utilise notamment des références distinctes pour la table des Custom Code Flags, les scénarios économiques stochastiques, les courbes de spreads et les matrices de transition du modèle de crédit.
+
+Ces observations mettent en évidence la nécessité de contrôler les fichiers effectivement utilisés par chaque run avant de procéder aux analyses de sensibilité. Cette vérification permettra de distinguer les effets liés à l’activation des traitements de conformité permanente des effets provenant des autres hypothèses économiques et financières.
