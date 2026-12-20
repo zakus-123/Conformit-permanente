@@ -151,3 +151,15 @@ L’activation du flag CONF_PERMANENTE impose la désactivation des flags ORSA e
 Ces résultats sont cohérents avec le paramétrage récapitulatif présenté aux pages 48 et 49 du mode opératoire historique.
 
 Les extraits étudiés de I_CUSTOMCODE assurent le pilotage des traitements spécifiques. Les mécanismes de valorisation financière associés devront être analysés dans les variables économiques et les variables relatives aux actifs.
+
+Revue de la variable I_FILE_NAMES
+
+La variable I_FILE_NAMES assure la gestion centralisée des références aux différentes tables utilisées par le modèle ALS.
+
+Son fonctionnement repose sur une boucle parcourant 188 indices de tables. Pour chaque indice, le modèle identifie la table logique recherchée, détermine le nom du fichier associé et enregistre cette référence dans une variable publique de type texte.
+
+Dans le cadre de la conformité permanente, la table CUSTOM_CODE_FLAGS correspond à l’indice interne 16. Le nom du fichier associé est enregistré dans la variable I_FILE_NAMES.CUSTOM_CODE_FLAGS, puis utilisé dans I_CUSTOMCODE afin de récupérer la valeur du flag CONF_PERMANENTE.
+
+Cette organisation permet de dissocier le paramétrage des runs des formules de calcul du modèle ALM. Elle est cohérente avec le mode opératoire historique, qui prévoit l’utilisation de différentes tables de paramètres selon la nature des simulations réalisées.
+
+La vérification du mécanisme de sélection du fichier et des références effectivement utilisées constitue une étape préalable à la réalisation des tests d’impact.
