@@ -228,3 +228,33 @@ Les modalités de transmission et d’application des variations économiques au
 Points de vigilance
 
 Les principaux points de vigilance concernent l’initialisation des différentes catégories de taux, le traitement des courbes réelles, la correspondance entre la prime de liquidité historique et le Volatility Adjustment ainsi que les interactions entre les différents paramètres de contrôle du modèle.
+
+Analyse de la variable E_BASIS_INFO – Economic Basis Information
+
+Objectif
+
+La variable E_BASIS_INFO assure la définition des différentes bases économiques nécessaires aux projections du modèle ALS ainsi que la sélection des données économiques requises pour chacune de ces bases.
+
+Elle permet notamment de gérer la base principale de calcul, les bases associées aux simulations imbriquées, les situations économiques antérieures aux chocs et les bases relatives aux stress locaux.
+
+Traitements spécifiques à la conformité permanente
+
+La sélection des données économiques repose sur un tableau à deux dimensions, ESD_CALC, dont les indices correspondent respectivement à la base économique considérée et au type de donnée économique défini dans E_INFO.
+
+L’analyse du code a permis d’identifier deux blocs spécifiques à la conformité permanente.
+
+Le premier bloc, situé aux lignes 191 à 195, active les indicateurs associés aux variations des spreads souverains, corporate et de la prime de liquidité.
+
+Le second bloc, situé aux lignes 237 à 242, active les indicateurs associés aux données d’entrée et aux prix zéro-coupon de référence.
+
+Ces traitements assurent la sélection des informations économiques nécessaires aux calculs réalisés en aval du modèle, sous réserve des conditions d’exécution propres aux bases concernées.
+
+Cohérence avec la documentation
+
+Les traitements observés présentent une cohérence de principe avec les facteurs de transition et la gestion des courbes de référence décrits dans la documentation technique de la conformité permanente.
+
+L’analyse devra être poursuivie afin de déterminer les modalités de récupération de ces données, leur transformation et leur utilisation dans la valorisation des actifs et des passifs.
+
+Points d’attention
+
+Les principaux points d’attention concernent l’identification des bases économiques auxquelles les traitements spécifiques sont appliqués, les interactions avec les mécanismes de risque-neutralisation et de calibration économique ainsi que la distinction entre les paramètres CREDIT_RW et CREDIT_RISK.
