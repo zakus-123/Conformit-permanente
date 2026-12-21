@@ -198,3 +198,33 @@ La seconde configuration, associée à la table CEV, désactive la conformité p
 Ces différences sont cohérentes avec les contrôles d’incompatibilité implémentés dans la variable I_CUSTOMCODE.
 
 La présence de plusieurs modifications simultanées du paramétrage nécessite néanmoins une attention particulière lors de la mesure des impacts financiers, afin de distinguer les effets propres à la conformité permanente de ceux provenant des autres mécanismes de valorisation.
+
+Analyse de la variable E_INFO – Economic Information Flags
+
+Objectif
+
+La variable E_INFO assure l’initialisation et la classification des données économiques utilisées par le modèle ALS. Elle permet notamment de définir les identifiants des données économiques, leurs dimensions, leurs catégories de taux et les types de courbes utilisés dans les traitements de risque-neutralisation.
+
+Traitements spécifiques à la conformité permanente
+
+L’activation du paramètre CONF_PERMANENTE entraîne la mise en place de traitements spécifiques liés aux facteurs de transition économiques.
+
+Trois types de données sont explicitement identifiés dans le modèle :
+
+* TYPE_SPREAD_GOV, correspondant à la variation du spread souverain.
+* TYPE_SPREAD_CORP, correspondant à la variation du spread corporate.
+* TYPE_ILLIQ_DIFF, correspondant à la variation de la prime de liquidité.
+
+Lorsque CONF_PERMANENTE est activé et ORSA désactivé, ces trois facteurs sont classés comme des indices économiques.
+
+Le modèle prévoit également la gestion de courbes zéro-coupon de référence à travers les types TYPE_ZCB_INPUT_BASE et TYPE_ZCB_PRICE_BASE. Ces données sont classées comme des courbes, associées aux taux nominaux de référence et rattachées à la catégorie BASE_CURVE pour les traitements de risque-neutralisation à la date initiale.
+
+Cohérence avec la documentation
+
+Les traitements identifiés présentent une cohérence de principe avec la méthodologie décrite dans le guide technique et le mode opératoire de la conformité permanente, notamment concernant la prise en compte des transitions économiques et l’utilisation de scénarios risque-neutres ajustés.
+
+Les modalités de transmission et d’application des variations économiques aux actifs et aux passifs restent à analyser dans les variables situées en aval.
+
+Points de vigilance
+
+Les principaux points de vigilance concernent l’initialisation des différentes catégories de taux, le traitement des courbes réelles, la correspondance entre la prime de liquidité historique et le Volatility Adjustment ainsi que les interactions entre les différents paramètres de contrôle du modèle.
