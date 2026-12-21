@@ -186,3 +186,15 @@ Un premier point d’attention a été identifié concernant le paramètre DERIV
 
 Le paramétrage de la valeur nette comptable, piloté par ECRET_VNC, devra également faire l’objet d’une analyse spécifique.
 
+
+Analyse comparative des paramètres d’activation de la conformité permanente
+
+L’analyse des tables CUSTOM_CODE_FLAGS du modèle ALS, sur le périmètre A_EURO du workspace Q3 2026 étudié, met en évidence deux configurations distinctes.
+
+La première configuration active le mécanisme de conformité permanente et désactive les mécanismes d’écrêtement risque-neutre pilotés par ECRET_RN et ECRET_RN_SWAP.
+
+La seconde configuration, associée à la table CEV, désactive la conformité permanente et active ces deux mécanismes d’écrêtement.
+
+Ces différences sont cohérentes avec les contrôles d’incompatibilité implémentés dans la variable I_CUSTOMCODE.
+
+La présence de plusieurs modifications simultanées du paramétrage nécessite néanmoins une attention particulière lors de la mesure des impacts financiers, afin de distinguer les effets propres à la conformité permanente de ceux provenant des autres mécanismes de valorisation.
